@@ -1,0 +1,49 @@
+
+public class AdvancedAstrology {
+
+    public static void printStars(int number) {
+        for (int i = 0; i < number; i++) {
+            System.out.print("*"); // Use "*" not "\*"
+        }
+        System.out.println(); // Always adds a NEW LINE after printing stars
+    }
+
+    public static void printSpaces(int number) {
+        for (int i = 0; i < number; i++) {
+            System.out.print(" ");
+        }
+    }
+
+    public static void printTriangle(int size) {
+        for (int row = 1; row <= size; row++) {
+            printSpaces(size - row); // Print needed spaces
+            printStars(row);         // Prints stars AND the line break
+            // Do NOT add another System.out.println()
+        }
+    }
+
+    public static void christmasTree(int height) {
+        // Triangle part
+        for (int row = 1; row <= height; row++) {
+            int stars = 2 * row - 1;
+            printSpaces(height - row);
+            printStars(stars);
+            // Do NOT add another System.out.println()
+        }
+        // Base part (2 rows)
+        for (int i = 0; i < 2; i++) {
+            printSpaces(height - 2);
+            printStars(3);
+        }
+    }
+
+    public static void main(String[] args) {
+        // The tests are not checking the main, so you can modify it freely.
+
+        printTriangle(5);
+        System.out.println("---");
+        christmasTree(4);
+        System.out.println("---");
+        christmasTree(10);
+    }
+}
